@@ -1,5 +1,6 @@
 import pygame
 
+from player import Player
 from logger import log_state
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
 
@@ -17,6 +18,8 @@ def main():
 
     game_running = True
 
+    player = Player(SCREEN_WIDTH/2,SCREEN_HEIGHT/2)
+
     #Game Loop Start
 
     while game_running == True:
@@ -29,7 +32,12 @@ def main():
                 #Checks if exit clicked and stops the loop.
 
         screen.fill("black")
+        player.draw(screen)
+
+        
+        #Refresh Screen (Redraw Screen)
         pygame.display.flip()
+        
 
         #Set Clock Speed to 60fps and sets delta time (time between ticks)
         clock.tick(60)
