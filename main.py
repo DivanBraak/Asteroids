@@ -14,13 +14,19 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
 
+    #Creates Screen
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
 
-    game_running = True
+    #Creates groups
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
 
+    #Creates Player and add it to groups
+    Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH/2,SCREEN_HEIGHT/2)
 
     #Game Loop Start
+    game_running = True
 
     while game_running == True:
         
@@ -32,17 +38,22 @@ def main():
                 #Checks if exit clicked and stops the loop.
 
         screen.fill("black")
-        player.draw(screen)
+        
+        for thing in drawable:
+            thing.draw(screen)
+        #player.draw(screen)
+        updatable.update(dt)
 
-        player.update(dt)
+
+
+
+
+
 
         #Set Clock Speed to 60fps and sets delta time (time between ticks)
         clock.tick(60)
         dt = clock.tick(60)/1000
         #print(dt)
-
-
-
 
         #Refresh Screen (Redraw Screen)
         pygame.display.flip()
