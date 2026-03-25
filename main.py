@@ -34,15 +34,21 @@ def main():
         screen.fill("black")
         player.draw(screen)
 
-        
-        #Refresh Screen (Redraw Screen)
-        pygame.display.flip()
-        
+        player.update(dt)
 
         #Set Clock Speed to 60fps and sets delta time (time between ticks)
         clock.tick(60)
         dt = clock.tick(60)/1000
         #print(dt)
+
+
+
+
+        #Refresh Screen (Redraw Screen)
+        pygame.display.flip()
+        
+
+        
 
 if __name__ == "__main__":
     main()
